@@ -47,6 +47,12 @@ Every internal app signs in through one identity provider that only answers from
 **[narrow-tunnel](https://github.com/zacharyrichter/narrow-tunnel)**
 Every device I own gets a full WireGuard tunnel home, but only the least it needs once it's in. Everyone gets the apps and the internet, a couple of admin devices get a few more rules, and a VPS fallback that can't reach home is switched on by hand. It covers the firewall rule order, why I dropped automatic failover, and how a lost device is cut off.
 
+**[same-rules-every-zone](https://github.com/zacharyrichter/same-rules-every-zone)**
+Every network zone in my lab follows the same firewall order: DNS from the router, time from the router, a few named exceptions, then the internet and nothing else. Devices can't pick their own DNS, because plain DNS is redirected to the zone's resolver and encrypted DNS is dropped. It covers how "the internet" is defined, how a new zone is added without leaving a gap, and the four mistakes I found when I read every rule against what the router actually does.
+
+**[renew-and-reload](https://github.com/zacharyrichter/renew-and-reload)**
+Every certificate in my lab (the router, the hypervisor nodes and the backup server) comes from Let's Encrypt by DNS challenge, so nothing needs an open port, and the zone that answers the challenge holds no address records. A renewal isn't finished until the service has loaded the new certificate, so one script checks what each service actually serves. It covers how each system renews, why the router restarts its DNS filter after every renewal, and three mistakes I found when I compared what was served with what was configured.
+
 **[homelab-compose](https://github.com/zacharyrichter/homelab-compose)**
 The real Docker Compose files that run my lab, with the secrets and addresses swapped out. If you're learning Docker, the homepage stack is a good place to start.
 
