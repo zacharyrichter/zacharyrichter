@@ -35,6 +35,9 @@ My backups run at 1 a.m. on a weekend and nobody looks at them, so I built the s
 **[graceful-power-loss](https://github.com/zacharyrichter/graceful-power-loss)**
 When the power goes, my router tells every Proxmox node to shut down its VMs and then itself before the battery runs out. It covers the chain from the UPS to the VMs, the one firewall rule it needs, and a way to test the shutdown path on one node without shutting anything down.
 
+**[rebuilt-not-replaced](https://github.com/zacharyrichter/rebuilt-not-replaced)**
+I reinstalled one of my Proxmox nodes from scratch instead of cloning its old disk, and it came back as the same node to everything that trusts it: same SSH certificate, same security-monitor agent, same backup jobs. It covers what makes a node "the same node", the automated installer I built and then dropped because it left me no safe way to check the host key, and six things my dry runs caught before they could matter.
+
 **[alerts-worth-a-look](https://github.com/zacharyrichter/alerts-worth-a-look)**
 My security monitor only pushes an alert to my phone when it's worth a look. Everything else waits in a dashboard, and I tune the noise with rules and never by raising the threshold. It covers the rules, the exact-match allowlist for container healthchecks, and how I test the alert path end to end.
 
